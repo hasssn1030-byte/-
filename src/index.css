@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nexora-navy: #173D6A;
+    --nexora-blue: #3185D8;
+    --nexora-green: #269B69;
+    --nexora-bg: #F5F7FA;
+    --nexora-surface: #FFFFFF;
+  }
+
+  html[dir="ltr"] body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Cairo", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
