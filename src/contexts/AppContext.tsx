@@ -22,7 +22,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
-  const [lang, setLangState] = useState<Language>('en');
+  const [lang, setLangState] = useState<Language>('ar');
   const [route, setRoute] = useState<string>(() => window.location.pathname || '/');
   const [featureFlags, setFeatureFlags] = useState<FeatureFlag[]>([]);
   const [appCms, setAppCms] = useState<Record<string, unknown> | null>(null);
@@ -31,6 +31,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLangState(l);
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
   }, []);
 
   const navigate = useCallback((to: string) => {

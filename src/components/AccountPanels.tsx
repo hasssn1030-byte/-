@@ -172,7 +172,9 @@ export function AccountSettingsPanel() {
               {lang === 'ar' ? 'إعدادات الحساب والواتساب والأمان' : 'Account, WhatsApp & Security Settings'}
             </h2>
             {user?.studentCode && (
-              <p className="text-xs font-mono-num text-[#3185D8] mt-0.5">Student ID: {user.studentCode}</p>
+              <p className="text-xs font-mono-num text-[#3185D8] mt-0.5">
+                {lang === 'ar' ? 'رقم الطالب:' : 'Student ID:'} {user.studentCode}
+              </p>
             )}
           </div>
           {saved && (
@@ -315,10 +317,10 @@ export function AccountSettingsPanel() {
             onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
             className="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
           >
-            <option value="General">General</option>
-            <option value="Booking">Booking</option>
-            <option value="Payment">Payment</option>
-            <option value="Classroom">Classroom</option>
+            <option value="General">{lang === 'ar' ? 'عام' : 'General'}</option>
+            <option value="Booking">{lang === 'ar' ? 'الحجوزات' : 'Booking'}</option>
+            <option value="Payment">{lang === 'ar' ? 'المدفوعات' : 'Payment'}</option>
+            <option value="Classroom">{lang === 'ar' ? 'الفصل الافتراضي' : 'Classroom'}</option>
           </select>
           <input
             type="text"
